@@ -6,29 +6,28 @@ const { pub, heading: Heading = 'h3', details = false } = Astro.props;
 ---
 <article id={details ? pub.id : undefined} class:list={{ illustrated: details && pub.figure }}>
   <div>
-  <Heading class="title">{pub.url ? <a href={pub.url}>{pub.title}</a> : pub.title}</Heading>
+  <Heading class="title">{pub.url ? <a href={pub.url} target="_blank" rel="noopener">{pub.title}</a> : pub.title}</Heading>
   <p class="authors">
     {pub.authors.map(({ name, me }, i) => <>{i > 0 && ', '}{me ? <strong>{name}</strong> : name}{i === 0 && pub.mentee && '*'}</>)}
   </p>
   <p class="venue"><em>{pub.venue}</em>, {pub.year}</p>
   <div class="links">
-    {pub.pdf && <a href={pub.pdf} aria-label={`PDF: ${pub.title}`}>PDF</a>}
-    {pub.code && <a href={pub.code} aria-label={`Code: ${pub.title}`}>Code</a>}
+    {pub.pdf && <a href={pub.pdf} target="_blank" rel="noopener" aria-label={`PDF: ${pub.title}`}>PDF</a>}
+    {pub.code && <a href={pub.code} target="_blank" rel="noopener" aria-label={`Code: ${pub.title}`}>Code</a>}
     {details && pub.abstract && <details><summary>Abstract</summary><p>{pub.abstract}</p></details>}
     {details && <details><summary>BibTeX</summary><pre tabindex="0">{pub.bibtex}</pre></details>}
   </div>
   </div>
   {details && pub.figure && (
-    <a class="thumb" href={pub.figure.src.src} aria-label={`Enlarge figure: ${pub.title}`}>
+    <div class="thumb">
       <Image src={pub.figure.src} alt={pub.figure.alt} widths={[240, 480, 720]} sizes="(max-width: 44rem) 90vw, 15rem" />
-    </a>
+    </div>
   )}
 </article>
 
 <style>
   .illustrated { display: grid; grid-template-columns: 1fr 15rem; gap: 1rem 2.5rem; align-items: start; }
-  .thumb { display: block; background: #fff; padding: 0.5rem; border: 1px solid var(--line); border-radius: 4px; }
-  .thumb:hover { border-color: var(--accent); }
+  .thumb { background: #fff; padding: 0.5rem; border: 1px solid var(--line); border-radius: 4px; }
   .thumb img { width: 100%; height: 9rem; object-fit: contain; }
   @media (max-width: 44rem) { .illustrated { grid-template-columns: 1fr; } .thumb img { height: 12rem; } }
   .title { font: 500 1.3rem/1.25 var(--serif); margin: 0; letter-spacing: -0.008em; }

@@ -21,10 +21,7 @@ export const site = {
     { label: 'Google Scholar', href: 'https://scholar.google.com/citations?user=f-OO0sgAAAAJ' },
     { label: 'GitHub', href: 'https://github.com/jasongong11' },
     { label: 'ORCID', href: 'https://orcid.org/0000-0001-9642-8885' },
-    { label: 'OSF', href: 'https://osf.io/9vtjb/' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/xuanjun-gong-b00472139' },
     { label: 'ResearchGate', href: 'https://www.researchgate.net/profile/Jason-Gong-4' },
-    { label: 'X', href: 'https://twitter.com/GongXuanjun' },
-    { label: 'Medium', href: 'https://medium.com/@xuanjungong' },
   ],
 };

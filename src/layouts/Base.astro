@@ -86,7 +86,7 @@ const schema = {
           {site.office}
         </address>
         <ul>
-          {site.profiles.map(({ label, href }) => <li><a href={href} rel="me">{label}</a></li>)}
+          {site.profiles.map(({ label, href }) => <li><a href={href} target="_blank" rel="me noopener">{label}</a></li>)}
         </ul>
         <p class="muted">© {new Date().getFullYear()} {site.name}</p>
       </div>

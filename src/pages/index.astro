@@ -16,7 +16,7 @@ const featured = publications.filter((p) => p.selected);
         <h1>{site.name}</h1>
         <p class="lede">I study how people choose media, what makes stories work, and how information spreads.</p>
         <p class="role">
-          {site.role}, <a href={site.departmentUrl}>{site.department}</a>, {site.university}
+          {site.role}, <a href={site.departmentUrl} target="_blank" rel="noopener">{site.department}</a>, {site.university}
         </p>
       </div>
       <Image src={portrait} alt="Portrait of Xuanjun (Jason) Gong" widths={[320, 640, 960]} sizes="(max-width: 44rem) 11rem, 20rem" loading="eager" fetchpriority="high" />

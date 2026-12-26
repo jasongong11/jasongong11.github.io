@@ -29,8 +29,8 @@ const others = themes.filter((t) => t.id !== theme.id);
             <h2>{study.title}</h2>
             <p>{study.text}</p>
             <p class="source">
-              <a href={pub.url}>Read the paper</a>
-              {pub.code && <a href={pub.code}>Code and data</a>}
+              <a href={pub.url} target="_blank" rel="noopener">Read the paper</a>
+              {pub.code && <a href={pub.code} target="_blank" rel="noopener">Code and data</a>}
               <span class="muted"><em>{pub.venue}</em>, {pub.year}</span>
             </p>
           </div>

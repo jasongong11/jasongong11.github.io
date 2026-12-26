@@ -12,7 +12,7 @@ const sections = load(source) as { section: string; entries: Entry[] }[];
     <header class="page-head">
       <h1>CV</h1>
       <p>{site.role}, {site.department}, {site.university}. My papers are on the <a href="/publications/">publications page</a>.</p>
-      <a class="button no-print" href={site.cvPdf}>Download full CV (PDF)</a>
+      <a class="button no-print" href={site.cvPdf} target="_blank" rel="noopener">Download full CV (PDF)</a>
     </header>
     {sections.map(({ section, entries }) => (
       <section>
@@ -22,7 +22,7 @@ const sections = load(source) as { section: string; entries: Entry[] }[];
             <li class:list={{ undated: !entry.when }}>
               {entry.when && <span class="when">{entry.when}</span>}
               <div>
-                <h3>{entry.url ? <a href={entry.url}>{entry.title}</a> : entry.title}</h3>
+                <h3>{entry.url ? <a href={entry.url} target="_blank" rel="noopener">{entry.title}</a> : entry.title}</h3>
                 {entry.place && <p>{entry.place}</p>}
                 {entry.notes?.map((note) => <p class="muted">{note}</p>)}
               </div>
