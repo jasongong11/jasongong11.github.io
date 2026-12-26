@@ -1,0 +1,39 @@
+---
+import { load } from 'js-yaml';
+import source from '../data/teaching.yml?raw';
+import Base from '../layouts/Base.astro';
+
+interface Group { institution: string; role: string; courses: { code: string; title: string; when?: string }[] }
+const groups = load(source) as Group[];
+---
+<Base title="Teaching" description="Courses taught by Xuanjun (Jason) Gong in quantitative methods, communication data and digital analytics.">
+  <div class="wrap">
+    <header class="page-head">
+      <h1>Teaching</h1>
+      <p>I teach quantitative methods, data analytics and communication, and can also teach communication theories, media psychology, computational social science and statistics.</p>
+    </header>
+    {groups.map((group) => (
+      <section>
+        <div><h2>{group.role}</h2><p class="muted">{group.institution}</p></div>
+        <ul>
+          {group.courses.map((course) => (
+            <li><span class="code">{course.code}</span><span class="name">{course.title}</span>{course.when && <span class="when">{course.when}</span>}</li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Base>
+
+<style>
+  section { display: grid; grid-template-columns: 17rem 1fr; gap: 1rem 3rem; padding-block: 2.25rem; border-top: 1px solid var(--line); }
+  h2 { font-size: 1.6rem; }
+  section p { margin-top: 0.35rem; }
+  ul { list-style: none; }
+  li { display: grid; grid-template-columns: 6.5rem 1fr auto; gap: 0.1rem 1rem; align-items: baseline; padding-block: 0.7rem; }
+  li:first-child { padding-top: 0.1rem; }
+  .code, .when { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .name { font: 500 1.3rem/1.25 var(--serif); }
+  @media (max-width: 54rem) { section { grid-template-columns: 1fr; } }
+  @media (max-width: 40rem) { li { grid-template-columns: 1fr auto; } .name { grid-column: 1 / -1; grid-row: 1; } }
+</style>

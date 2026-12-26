@@ -1,0 +1,61 @@
+# Each section is a heading followed by a list of entries.
+# Every entry needs a title; when, place and notes are optional.
+- section: Appointments
+  entries:
+    - { when: 2024–now, title: Assistant Professor, place: "Department of Communication and Journalism, Texas A&M University" }
+- section: Education
+  entries:
+    - when: 2019–2024
+      title: PhD in Communication
+      place: University of California, Davis
+      notes: ["Dissertation: Dynamic Computational Modeling of Sequential Media Selection", "Advisor: Richard Huskey"]
+    - when: 2021–2023
+      title: MS in Statistics
+      place: University of California, Davis
+      notes: ["Advisor: Shizhe Chen"]
+    - when: 2017–2019
+      title: MS in Advertising
+      place: University of Illinois, Urbana-Champaign
+      notes: ["Thesis: An exploration account of media multitasking", "Advisor: Brittany Duff"]
+    - { when: 2013–2017, title: BA in Advertising, place: "Zhejiang Gongshang University, Hangzhou, China" }
+- section: Experience
+  entries:
+    - when: 2019–2024
+      title: Graduate Student Researcher
+      place: Department of Communication, UC Davis
+    - when: 2020–2024
+      title: Teaching Assistant
+      place: Department of Communication, UC Davis
+    - when: "2022"
+      title: Associate Instructor
+      place: Department of Communication, UC Davis
+      notes: ["CMN 001: Introduction to Public Speaking"]
+- section: Honors and awards
+  entries:
+    - { when: "2026", title: Top Paper Award, place: National Communication Association }
+    - { when: "2025", title: Top Paper Award, place: "International Communication Association, Communication Science and Biology", notes: ["Individual curiosity modulates structured and directed exploration in sequential book selection"] }
+    - { when: "2024", title: Top Paper, place: Meaningful XR Conference, notes: ["Media neuroscience on a shoestring 2.0: Using AR and mobile EEG hyperscanning to study cooperation"] }
+    - { when: "2023", title: Top Paper Award, place: "International Communication Association, Communication Science and Biology", notes: ["Media selection is highly predictable, in principle"] }
+    - { when: "2021", title: Top Paper Award, place: "National Communication Association, Communication and Social Cognition Division", notes: ["Computationally modeling mood management theory"] }
+    - { when: "2021", title: Graduate Student Award, place: Cognitive Neuroscience Society, notes: ["Fronto-parietal and reward networks are integrated during the psychological state of flow"] }
+    - { when: "2021", title: Top Paper Award, place: "International Communication Association, Communication Science and Biology", notes: ["Flexible and modular brain network dynamics characterize flow experiences during media use"] }
+- section: Grants and fellowships
+  entries:
+    - { when: "2026", title: Research Fellowship, place: American Academy of Advertising, notes: ["Cognitive Offloading during Information Seeking: Computational Modeling (DDM) and Experiments on Gen-AI (Co-PI)"] }
+    - { when: "2023", title: Academic Senate Small Grant, place: UC Davis, notes: ["Exploration and Reinforcement Mechanisms of Sequential Media Selection (Co-PI)"] }
+    - { when: "2023", title: Dissertation Award Grant, place: UC Davis }
+    - { when: "2023", title: Travel Grant, place: "International Communication Association, Communication Science and Biology" }
+    - { when: "2020", title: Research Grant, place: "Department of Communication, UC Davis", notes: ["A Drift Diffusion Modeling Approach for Testing Mood Management Theory (Co-PI)"] }
+- section: Talks and interviews
+  entries:
+    - { when: "2025", title: Podcast interview, place: Choose to Be Curious }
+    - { when: "2024", title: Modeling Media Selection as Sequential Behaviors, place: "AHA Lab, University of Pennsylvania" }
+- section: Training
+  entries:
+    - { when: "2024", title: Summer Institute in Computational Social Science, place: University of Pennsylvania }
+    - { when: "2020", title: Neurohackademy, place: "eScience Institute, University of Washington" }
+- section: Service
+  entries:
+    - { title: Journal reviewing, notes: ["Journal of Communication, Journal of Media Psychology, National Science Review, British Journal of Social Psychology, Media Psychology, Computational Communication Research, npj Complexity"] }
+    - { title: Conference reviewing, notes: ["International Communication Association, National Communication Association"] }
+    - { when: 2024–2025, title: Honor Committee, place: "Department of Communication, Texas A&M University" }

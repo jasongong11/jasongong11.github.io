@@ -1,11 +1,14 @@
+node_modules
+dist
+.astro
+.DS_Store
+.env
+# Output and caches of the previous Jekyll site
 _site
 .bundle
 .sass-cache
 .jekyll-cache
 .jekyll-metadata
-.DS_store
-.ruby-version
 .tweet-cache
 Gemfile.lock
 vendor
-

@@ -1,0 +1,42 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { themes } from '../../data/themes';
+import { publications } from '../../lib/publications';
+---
+<Base title="Research" description="Research by Xuanjun (Jason) Gong on media choice, storytelling, information diffusion and the neuroscience of media.">
+  <div class="wrap">
+    <header class="page-head">
+      <h1>Research</h1>
+      <p>I combine experiments, large-scale behavioral data and formal models to study how people choose media, what makes stories work, how messages travel, and what media does in the brain.</p>
+    </header>
+    {themes.map((theme) => {
+      const figure = theme.studies.find((study) => study.figure)?.figure;
+      const count = publications.filter((p) => p.theme === theme.id).length;
+      return (
+        <section class="section">
+          <div>
+            <h2><a href={`/research/${theme.id}/`}>{theme.title}</a></h2>
+            <p class="question">{theme.question}</p>
+            <ul>{theme.studies.map((study) => <li>{study.title}</li>)}</ul>
+            <p class="more"><a href={`/research/${theme.id}/`} aria-label={`${theme.title}: findings and ${count} papers`}>Findings and {count} papers</a></p>
+          </div>
+          {figure && <div class="figure"><Image src={figure.src} alt={figure.alt} widths={[480, 800, 1100]} sizes="(max-width: 54rem) 100vw, 32rem" /></div>}
+        </section>
+      );
+    })}
+  </div>
+</Base>
+
+<style>
+  section { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 4rem; align-items: center; }
+  h2 a { color: var(--ink); text-decoration-color: transparent; }
+  h2 a:hover { color: var(--accent); text-decoration-color: currentColor; }
+  .question { margin-block: 0.8rem 1.2rem; font: italic 400 1.35rem/1.35 var(--serif); color: var(--accent); }
+  ul { padding-left: 1.1rem; }
+  li + li { margin-top: 0.3rem; }
+  li::marker { color: var(--accent); }
+  .more { margin-top: 1.4rem; font-weight: 550; }
+  .figure :global(img) { max-height: 24rem; object-fit: contain; }
+  @media (max-width: 54rem) { section { grid-template-columns: 1fr; } }
+</style>

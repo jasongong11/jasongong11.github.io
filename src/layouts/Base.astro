@@ -1,0 +1,126 @@
+---
+import '@fontsource-variable/newsreader/opsz.css';
+import '@fontsource-variable/instrument-sans/wght.css';
+import '../styles/global.css';
+import { site } from '../data/site';
+
+interface Props { title?: string; description?: string; noindex?: boolean; person?: boolean }
+const { title, description = site.description, noindex = false, person = false } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.university}`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const image = new URL('/og.png', Astro.site).href;
+const path = Astro.url.pathname;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Xuanjun Gong',
+  alternateName: 'Jason Gong',
+  jobTitle: site.role,
+  url: Astro.site?.href,
+  email: `mailto:${site.email}`,
+  affiliation: { '@type': 'CollegeOrUniversity', name: site.university },
+  sameAs: site.profiles.map((p) => p.href),
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {person && <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />}
+    <script is:inline>
+      // Light unless the visitor has switched to dark with the button.
+      {
+        let saved = null;
+        try { saved = localStorage.getItem('site-theme'); } catch { /* private browsing */ }
+        document.documentElement.dataset.theme = saved === 'dark' ? 'dark' : 'light';
+      }
+    </script>
+    <script is:inline define:vars={{ id: site.analyticsId, host: site.analyticsHost }}>
+      // Analytics loads on the live domain only, never in local previews.
+      if (location.hostname === host) {
+        const tag = document.createElement('script');
+        tag.async = true;
+        tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+        document.head.append(tag);
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag('js', new Date());
+        window.gtag('config', id);
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap bar">
+        <a class="brand" href="/">{site.name}</a>
+        <nav aria-label="Main">
+          {site.nav.map(({ label, href }) => (
+            <a href={href} aria-current={path === href ? 'page' : path.startsWith(href) ? 'true' : undefined}>{label}</a>
+          ))}
+        </nav>
+        <button class="theme" type="button" aria-label="Switch between light and dark">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6" />
+            <path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" />
+          </svg>
+        </button>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site-footer">
+      <div class="wrap foot">
+        <address>
+          <a href={`mailto:${site.email}`}>{site.email}</a><br />
+          {site.office}
+        </address>
+        <ul>
+          {site.profiles.map(({ label, href }) => <li><a href={href} rel="me">{label}</a></li>)}
+        </ul>
+        <p class="muted">© {new Date().getFullYear()} {site.name}</p>
+      </div>
+    </footer>
+    <script>
+      document.querySelector('.theme')?.addEventListener('click', () => {
+        const root = document.documentElement;
+        const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = next;
+        try { localStorage.setItem('site-theme', next); } catch { /* private browsing */ }
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  .skip { position: absolute; left: 1rem; top: -4rem; padding: 0.5rem 1rem; background: var(--accent); color: var(--accent-ink); z-index: 2; }
+  .skip:focus { top: 1rem; }
+  .bar { display: flex; align-items: center; gap: 0.35rem 1.75rem; padding-block: 1.1rem; }
+  .brand { font: 550 1.15rem/1.2 var(--serif); color: var(--ink); text-decoration: none; margin-right: auto; }
+  nav { display: flex; gap: 1.6rem; }
+  nav a { color: var(--muted); text-decoration: none; padding-block: 0.4rem; border-bottom: 2px solid transparent; }
+  nav a:hover { color: var(--ink); }
+  nav a[aria-current] { color: var(--ink); border-color: var(--accent); }
+  .theme { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; margin-right: -0.6rem; border: 0; background: none; color: var(--muted); }
+  .theme:hover { color: var(--ink); }
+  .site-footer { border-top: 1px solid var(--line); padding-block: 2.5rem 3rem; font-size: 0.95rem; }
+  .foot { display: grid; grid-template-columns: 1.2fr 2fr auto; gap: 1.5rem 3rem; }
+  address { font-style: normal; }
+  .foot ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.25rem 1.4rem; align-content: start; }
+  .foot ul a { color: var(--ink); }
+  @media (max-width: 44rem) {
+    .bar { flex-wrap: wrap; padding-block: 0.8rem 0.4rem; }
+    nav { order: 3; width: 100%; justify-content: space-between; gap: 0.5rem; }
+    .foot { grid-template-columns: 1fr; }
+  }
+</style>

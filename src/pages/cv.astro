@@ -1,0 +1,50 @@
+---
+import { load } from 'js-yaml';
+import source from '../data/cv.yml?raw';
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+
+interface Entry { title: string; when?: string; place?: string; notes?: string[] }
+const sections = load(source) as { section: string; entries: Entry[] }[];
+---
+<Base title="CV" description="Curriculum vitae of Xuanjun (Jason) Gong.">
+  <div class="wrap">
+    <header class="page-head">
+      <h1>CV</h1>
+      <p>{site.role}, {site.department}, {site.university}. My papers are on the <a href="/publications/">publications page</a>.</p>
+      <a class="button no-print" href={site.cvPdf}>Download full CV (PDF)</a>
+    </header>
+    {sections.map(({ section, entries }) => (
+      <section>
+        <h2>{section}</h2>
+        <ul>
+          {entries.map((entry) => (
+            <li class:list={{ undated: !entry.when }}>
+              {entry.when && <span class="when">{entry.when}</span>}
+              <div>
+                <h3>{entry.title}</h3>
+                {entry.place && <p>{entry.place}</p>}
+                {entry.notes?.map((note) => <p class="muted">{note}</p>)}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Base>
+
+<style>
+  .button { margin-top: 1.5rem; }
+  section { display: grid; grid-template-columns: 14rem 1fr; gap: 1rem 3rem; padding-block: 2.25rem; border-top: 1px solid var(--line); }
+  h2 { font-size: 1.6rem; }
+  ul { list-style: none; display: grid; gap: 1.4rem; }
+  li { display: grid; grid-template-columns: 7rem 1fr; gap: 0.1rem 1.5rem; }
+  li.undated { grid-template-columns: 1fr; }
+  .when { color: var(--muted); font-variant-numeric: tabular-nums; }
+  h3 { font-size: 1.25rem; }
+  li p { max-width: 42rem; margin-top: 0.15rem; }
+  @media (max-width: 54rem) { section { grid-template-columns: 1fr; } }
+  @media (max-width: 40rem) { li { grid-template-columns: 1fr; } }
+  @media print { section { break-inside: avoid; padding-block: 0.75rem; } }
+</style>

@@ -1,0 +1,21 @@
+# "when" is optional.
+- institution: Texas A&M University
+  role: Instructor
+  courses:
+    - { code: COMM 611, title: Advanced Quantitative Methods }
+    - { code: COMM 601, title: Foundations of Communication Inquiry }
+    - { code: COMM 476, title: Advanced Social Media }
+    - { code: COMM 303, title: Communication Data Applications }
+    - { code: COMM 304, title: Digital Communication Analytics and Metrics }
+- institution: University of California, Davis
+  role: Associate instructor and teaching assistant
+  courses:
+    - { code: CMN 001, title: Introduction to Public Speaking, when: "Summer 2022 and 2023, Fall 2020" }
+    - { code: CMN 120, title: Interpersonal Communication, when: Spring 2023 }
+    - { code: CMN 140, title: Introduction to the Mass Media, when: "Fall 2021 and 2022" }
+    - { code: CMN 12Y, title: Data Visualization in Social Science, when: Spring 2022 }
+    - { code: CMN 110, title: Communication Networks, when: Winter 2022 }
+- institution: University of Illinois, Urbana-Champaign
+  role: Teaching assistant
+  courses:
+    - { code: ADV 409, title: Media Entrepreneurship, when: Fall 2018 }

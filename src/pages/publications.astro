@@ -1,0 +1,94 @@
+---
+import Base from '../layouts/Base.astro';
+import PublicationItem from '../components/PublicationItem.astro';
+import { publications, kindLabels } from '../lib/publications';
+import { themes } from '../data/themes';
+import { site } from '../data/site';
+
+const years = [...new Set(publications.map((p) => p.year))];
+const kinds = Object.entries(kindLabels).filter(([kind]) => publications.some((p) => p.kind === kind));
+---
+<Base title="Publications" description="Journal articles, chapters and preprints by Xuanjun (Jason) Gong.">
+  <div class="wrap">
+    <header class="page-head">
+      <h1>Publications</h1>
+      <p>PDFs, code and abstracts are linked below. Citation counts are on <a href={site.profiles[0].href}>Google Scholar</a>. An asterisk marks first authors I mentored.</p>
+    </header>
+    <form class="filters no-print" hidden>
+      <label>Topic
+        <select name="theme"><option value="">All topics</option>{themes.map((t) => <option value={t.id}>{t.title}</option>)}</select>
+      </label>
+      <label>Type
+        <select name="kind"><option value="">All types</option>{kinds.map(([id, label]) => <option value={id}>{label}</option>)}</select>
+      </label>
+      <p role="status"></p>
+      <button type="reset">Clear filters</button>
+    </form>
+    {years.map((year) => (
+      <section class="year" aria-labelledby={`y${year}`}>
+        <h2 id={`y${year}`}>{year}</h2>
+        <div>
+          {publications.filter((p) => p.year === year).map((pub) => (
+            <div class="item" data-theme-id={pub.theme} data-kind={pub.kind}><PublicationItem pub={pub} details /></div>
+          ))}
+        </div>
+      </section>
+    ))}
+    <p class="none" hidden>No publications match both filters.</p>
+  </div>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('.filters')!;
+  const items = [...document.querySelectorAll<HTMLElement>('.item')];
+  const theme = form.elements.namedItem('theme') as HTMLSelectElement;
+  const kind = form.elements.namedItem('kind') as HTMLSelectElement;
+  const names = ['theme', 'kind'] as const;
+  const fields = { theme, kind };
+
+  function apply() {
+    let shown = 0;
+    for (const item of items) {
+      const match = (!theme.value || item.dataset.themeId === theme.value) && (!kind.value || item.dataset.kind === kind.value);
+      item.hidden = !match;
+      if (match) shown++;
+    }
+    document.querySelectorAll<HTMLElement>('.year').forEach((year) => {
+      year.hidden = !year.querySelector('.item:not([hidden])');
+    });
+    document.querySelector<HTMLElement>('.none')!.hidden = shown > 0;
+    form.querySelector('[role=status]')!.textContent = `${shown} of ${items.length} shown`;
+    form.querySelector('button')!.hidden = !theme.value && !kind.value;
+    const url = new URL(location.href);
+    for (const name of names) {
+      if (fields[name].value) url.searchParams.set(name, fields[name].value);
+      else url.searchParams.delete(name);
+    }
+    history.replaceState(null, '', url);
+  }
+
+  const params = new URLSearchParams(location.search);
+  for (const name of names) {
+    const wanted = params.get(name);
+    if (wanted && [...fields[name].options].some((o) => o.value === wanted)) fields[name].value = wanted;
+  }
+  form.hidden = false;
+  form.addEventListener('change', apply);
+  form.addEventListener('reset', () => setTimeout(apply));
+  form.addEventListener('submit', (event) => event.preventDefault());
+  apply();
+</script>
+
+<style>
+  [hidden] { display: none !important; }
+  .filters { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem 1.5rem; padding-bottom: 2rem; }
+  label { display: grid; gap: 0.3rem; font-size: 0.95rem; color: var(--muted); }
+  select { font: inherit; font-size: 1rem; color: var(--ink); background: var(--bg); border: 1px solid color-mix(in srgb, var(--muted) 65%, var(--bg)); border-radius: 4px; padding: 0.5rem 0.75rem; min-width: 13rem; }
+  .filters p { padding-block: 0.55rem; color: var(--muted); }
+  .filters button { padding: 0.55rem 0; border: 0; background: none; color: var(--accent); text-decoration: underline; text-underline-offset: 0.2em; }
+  .year { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem 2rem; padding-block: 2.25rem; border-top: 1px solid var(--line); }
+  .year h2 { font-size: 1.75rem; color: var(--accent); }
+  .year > div { display: grid; gap: 2.25rem; align-content: start; }
+  .none { padding-block: 2rem 4rem; }
+  @media (max-width: 44rem) { .year { grid-template-columns: 1fr; } label, select { width: 100%; } }
+</style>
