@@ -1,5 +1,6 @@
 import source from '../data/papers.bib?raw';
 import { parseBibtex, type BibEntry } from './bibtex';
+import { figures, type Figure } from '../data/figures';
 import { themes, type ThemeId } from '../data/themes';
 
 export type Kind = 'article' | 'chapter' | 'preprint';
@@ -23,6 +24,7 @@ export interface Publication {
   pdf?: string;
   code?: string;
   bibtex: string;
+  figure?: Figure;
 }
 
 const pdfs = Object.keys(import.meta.glob('/public/assets/pdf/*.pdf'));
@@ -71,6 +73,7 @@ function toPublication(entry: BibEntry): Publication {
     url: doi ? `https://doi.org/${doi}` : (f.url ?? f.html),
     pdf: f.pdf && `/assets/pdf/${f.pdf}`,
     code: f.code,
+    figure: figures[entry.key],
     bibtex: `@${entry.type}{${entry.key},\n${lines.join(',\n')}\n}`,
   };
 }
@@ -78,6 +81,10 @@ function toPublication(entry: BibEntry): Publication {
 export const publications: Publication[] = parseBibtex(source)
   .map(toPublication)
   .sort((a, b) => b.year - a.year || b.month - a.month);
+
+for (const key of Object.keys(figures)) {
+  if (!publications.some((p) => p.key === key)) throw new Error(`figures.ts: no entry "${key}" in papers.bib`);
+}
 
 /** Look up a paper by its papers.bib key. Stops the build if it isn't there. */
 export function paper(key: string): Publication {

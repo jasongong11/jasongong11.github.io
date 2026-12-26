@@ -1,5 +1,5 @@
 # Each section is a heading followed by a list of entries.
-# Every entry needs a title; when, place and notes are optional.
+# Every entry needs a title; when, place, url and notes are optional.
 - section: Appointments
   entries:
     - { when: 2024–now, title: Assistant Professor, place: "Department of Communication and Journalism, Texas A&M University" }
@@ -32,7 +32,7 @@
       notes: ["CMN 001: Introduction to Public Speaking"]
 - section: Honors and awards
   entries:
-    - { when: "2026", title: Top Paper Award, place: National Communication Association }
+    - { when: "2026", title: Top Paper Award, place: National Communication Association, notes: ["Mood-related media use within- and between-subjects: Evaluating mood management theory and some alternatives using a 1-week daily diary"] }
     - { when: "2025", title: Top Paper Award, place: "International Communication Association, Communication Science and Biology", notes: ["Individual curiosity modulates structured and directed exploration in sequential book selection"] }
     - { when: "2024", title: Top Paper, place: Meaningful XR Conference, notes: ["Media neuroscience on a shoestring 2.0: Using AR and mobile EEG hyperscanning to study cooperation"] }
     - { when: "2023", title: Top Paper Award, place: "International Communication Association, Communication Science and Biology", notes: ["Media selection is highly predictable, in principle"] }
@@ -48,7 +48,7 @@
     - { when: "2020", title: Research Grant, place: "Department of Communication, UC Davis", notes: ["A Drift Diffusion Modeling Approach for Testing Mood Management Theory (Co-PI)"] }
 - section: Talks and interviews
   entries:
-    - { when: "2025", title: Podcast interview, place: Choose to Be Curious }
+    - { when: "2025", title: "Pick a Book, Any Book: Curiosity & Media Choices", url: "https://lynnborton.com/2025/04/17/pick-a-book-any-book-curiosity-media-choices-with-xuanjun-gong/", place: "Podcast interview, Choose to Be Curious" }
     - { when: "2024", title: Modeling Media Selection as Sequential Behaviors, place: "AHA Lab, University of Pennsylvania" }
 - section: Training
   entries:
@@ -56,6 +56,5 @@
     - { when: "2020", title: Neurohackademy, place: "eScience Institute, University of Washington" }
 - section: Service
   entries:
-    - { title: Journal reviewing, notes: ["Journal of Communication, Journal of Media Psychology, National Science Review, British Journal of Social Psychology, Media Psychology, Computational Communication Research, npj Complexity"] }
+    - { title: Journal reviewing, notes: ["Journal of Communication, Human Communication Research, Communication Theory, Journal of Media Psychology, National Science Review, British Journal of Social Psychology, Media Psychology, Computational Communication Research, npj Complexity"] }
     - { title: Conference reviewing, notes: ["International Communication Association, National Communication Association"] }
-    - { when: 2024–2025, title: Honor Committee, place: "Department of Communication, Texas A&M University" }

@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import { themes } from '../../data/themes';
-import { publications } from '../../lib/publications';
+import { paper, publications } from '../../lib/publications';
 ---
 <Base title="Research" description="Research by Xuanjun (Jason) Gong on media choice, storytelling, information diffusion and the neuroscience of media.">
   <div class="wrap">
@@ -11,7 +11,7 @@ import { publications } from '../../lib/publications';
       <p>I combine experiments, large-scale behavioral data and formal models to study how people choose media, what makes stories work, how messages travel, and what media does in the brain.</p>
     </header>
     {themes.map((theme) => {
-      const figure = theme.studies.find((study) => study.figure)?.figure;
+      const figure = paper(theme.studies[0].paper).figure;
       const count = publications.filter((p) => p.theme === theme.id).length;
       return (
         <section class="section">

@@ -1,23 +1,13 @@
-import type { ImageMetadata } from 'astro';
-import moodFigure from '../assets/research/mmt_ddm_1.jpeg';
-import diffusionFigure from '../assets/research/twitter_int_seg_1.jpeg';
-import flowFigure from '../assets/research/flow_integration.webp';
-import booksFigure from '../assets/research/book-space.png';
-import charactersFigure from '../assets/research/character-networks.png';
-
 export type ThemeId = 'choice' | 'stories' | 'diffusion' | 'brain';
-
-export interface Figure { src: ImageMetadata; alt: string; caption: string }
 
 export interface Study {
   title: string;
   text: string;
   /** Entry key in papers.bib */
   paper: string;
-  figure?: Figure;
 }
 
-/** Each theme gets its own page at /research/<id>/. The first study with a figure illustrates it on /research/. */
+/** Each theme gets its own page at /research/<id>/. The first study's figure illustrates it on /research/. */
 export interface Theme {
   id: ThemeId;
   title: string;
@@ -25,8 +15,6 @@ export interface Theme {
   approach: string;
   studies: Study[];
 }
-
-const ccBy = 'CC BY 4.0';
 
 export const themes: Theme[] = [
   {
@@ -40,21 +28,11 @@ export const themes: Theme[] = [
         title: 'Curious readers explore more',
         text: 'Choosing what to read looks a lot like foraging for food. Across a large real-world dataset and a controlled experiment, readers returned to the kinds of books they expected to enjoy, and also reached for unfamiliar ones when those promised to be informative. More curious people explored more and enjoyed their reading more.',
         paper: 'gong_2026_book_selection',
-        figure: {
-          src: booksFigure,
-          alt: 'Six panels: books mapped by meaning and colored by genre, one reader’s path through that map, exploration distances, and the grid-based book selection experiment',
-          caption: `Books arranged by meaning, and the paths readers take through them. Figure 1, Gong et al. (2026), PNAS Nexus, ${ccBy}.`,
-        },
       },
       {
         title: 'Mood does not steer choice as expected',
         text: 'Mood management theory says we pick entertainment to repair our mood. In three decision-making experiments, people instead preferred negative, high-arousal movies, and their mood did not shape selection as the theory predicts. They were also less cautious when the options differed more in emotional tone.',
         paper: 'gong2023mmtddm',
-        figure: {
-          src: moodFigure,
-          alt: 'Drift-diffusion model diagram, and the experiment steps: movie ratings, mood induction, check and decision task',
-          caption: 'The drift-diffusion model and the movie decision task.',
-        },
       },
       {
         title: 'Mental health and media preferences',
@@ -79,11 +57,6 @@ export const themes: Theme[] = [
         title: 'The social networks inside stories',
         text: 'We mapped who interacts with whom in more than 10,000 novels and 1,000 film screenplays. Stories with less clustered characters were more popular and higher rated. Novels also did better when their characters formed distinct communities, and films when their characters were more closely connected.',
         paper: 'gong_2026_character_networks',
-        figure: {
-          src: charactersFigure,
-          alt: 'A character network built from events in Hamlet, above the character networks of A Song of Ice and Fire and Harry Potter and the Sorcerer’s Stone',
-          caption: `Building a character network from Hamlet, and the networks of two novels. Figure 1, Gong et al. (2026), Human Communication Research, ${ccBy}.`,
-        },
       },
       {
         title: 'Engagement you can see in the eyes',
@@ -103,11 +76,6 @@ export const themes: Theme[] = [
         title: 'Shared events pull conversations together',
         text: 'Using a simulation and 18 million tweets from 2020, we found that broadcast spreading was associated with more integrated public discourse than viral spreading. Conversation moved between long periods of segregation and short bursts of integration.',
         paper: 'gong_et_al_2023_twitter',
-        figure: {
-          src: diffusionFigure,
-          alt: 'Diagrams contrasting broadcast and viral spreading, with example hashtag counts over 2020',
-          caption: 'Broadcast and viral spreading, with an example hashtag for each.',
-        },
       },
       {
         title: 'Fact-checking vaccines on Facebook',
@@ -127,11 +95,6 @@ export const themes: Theme[] = [
         title: 'The brain in flow',
         text: 'Flow is the rewarding focus that comes when a task’s difficulty matches a person’s ability. We found that it is associated with a flexible and modular brain network, which may explain why flow feels both highly controlled and effortless.',
         paper: '10.1093/joc/jqab044',
-        figure: {
-          src: flowFigure,
-          alt: 'Heat map of differences in integration between brain networks, flow versus frustration and boredom',
-          caption: 'Integration between brain networks in flow, compared with frustration and boredom.',
-        },
       },
       {
         title: 'Brains in sync during teamwork',

@@ -1,9 +1,11 @@
 ---
+import { Image } from 'astro:assets';
 import type { Publication } from '../lib/publications';
 interface Props { pub: Publication; heading?: 'h3' | 'h4'; details?: boolean }
 const { pub, heading: Heading = 'h3', details = false } = Astro.props;
 ---
-<article id={details ? pub.id : undefined}>
+<article id={details ? pub.id : undefined} class:list={{ illustrated: details && pub.figure }}>
+  <div>
   <Heading class="title">{pub.url ? <a href={pub.url}>{pub.title}</a> : pub.title}</Heading>
   <p class="authors">
     {pub.authors.map(({ name, me }, i) => <>{i > 0 && ', '}{me ? <strong>{name}</strong> : name}{i === 0 && pub.mentee && '*'}</>)}
@@ -15,9 +17,20 @@ const { pub, heading: Heading = 'h3', details = false } = Astro.props;
     {details && pub.abstract && <details><summary>Abstract</summary><p>{pub.abstract}</p></details>}
     {details && <details><summary>BibTeX</summary><pre tabindex="0">{pub.bibtex}</pre></details>}
   </div>
+  </div>
+  {details && pub.figure && (
+    <a class="thumb" href={pub.figure.src.src} aria-label={`Enlarge figure: ${pub.title}`}>
+      <Image src={pub.figure.src} alt={pub.figure.alt} widths={[240, 480, 720]} sizes="(max-width: 44rem) 90vw, 15rem" />
+    </a>
+  )}
 </article>
 
 <style>
+  .illustrated { display: grid; grid-template-columns: 1fr 15rem; gap: 1rem 2.5rem; align-items: start; }
+  .thumb { display: block; background: #fff; padding: 0.5rem; border: 1px solid var(--line); border-radius: 4px; }
+  .thumb:hover { border-color: var(--accent); }
+  .thumb img { width: 100%; height: 9rem; object-fit: contain; }
+  @media (max-width: 44rem) { .illustrated { grid-template-columns: 1fr; } .thumb img { height: 12rem; } }
   .title { font: 500 1.3rem/1.25 var(--serif); margin: 0; letter-spacing: -0.008em; }
   .title a { color: var(--ink); text-decoration-color: transparent; }
   .title a:hover { color: var(--accent); text-decoration-color: currentColor; }

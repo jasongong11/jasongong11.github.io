@@ -24,7 +24,7 @@ const others = themes.filter((t) => t.id !== theme.id);
     {theme.studies.map((study) => {
       const pub = paper(study.paper);
       return (
-        <section class:list={['section', 'study', { wide: study.figure }]}>
+        <section class:list={['section', 'study', { wide: pub.figure }]}>
           <div>
             <h2>{study.title}</h2>
             <p>{study.text}</p>
@@ -34,10 +34,10 @@ const others = themes.filter((t) => t.id !== theme.id);
               <span class="muted"><em>{pub.venue}</em>, {pub.year}</span>
             </p>
           </div>
-          {study.figure && (
+          {pub.figure && (
             <figure class="figure">
-              <Image src={study.figure.src} alt={study.figure.alt} widths={[480, 800, 1200]} sizes="(max-width: 54rem) 100vw, 36rem" />
-              <figcaption>{study.figure.caption}</figcaption>
+              <Image src={pub.figure.src} alt={pub.figure.alt} widths={[480, 800, 1200]} sizes="(max-width: 54rem) 100vw, 36rem" />
+              <figcaption>{pub.figure.caption}</figcaption>
             </figure>
           )}
         </section>

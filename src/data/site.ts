@@ -5,7 +5,7 @@ export const site = {
   departmentUrl: 'https://liberalarts.tamu.edu/communication/',
   university: 'Texas A&M University',
   description:
-    'Xuanjun (Jason) Gong is an assistant professor at Texas A&M University who builds computational models of how people choose media, what makes stories work, and how information spreads.',
+    'Xuanjun (Jason) Gong is an assistant professor at Texas A&M University who studies how people choose media, what makes stories work, and how information spreads.',
   email: 'xjgong@tamu.edu',
   office: '202D Bolton Hall, College Station, TX 77843',
   cvPdf: '/assets/pdf/Resume-Xuanjun_Gong.pdf',

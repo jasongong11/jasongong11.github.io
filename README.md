@@ -7,6 +7,7 @@ Source for [www.xuanjungong.com](https://www.xuanjungong.com), built with [Astro
 | To change | Edit |
 |---|---|
 | Publications | `src/data/papers.bib` (instructions at the top), PDFs in `public/assets/pdf/` |
+| Paper figures | `src/data/figures.ts`, images in `src/assets/figures/` |
 | Research themes and their pages | `src/data/themes.ts` |
 | Portrait | `src/assets/portrait.jpg` |
 | Courses | `src/data/teaching.yml` |
