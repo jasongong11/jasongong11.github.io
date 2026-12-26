@@ -1,4 +1,4 @@
 User-agent: *
 Disallow:
 
-Sitemap: https://jasongong11.github.io/sitemap.xml
+Sitemap: https://www.xuanjungong.com/sitemap-index.xml
